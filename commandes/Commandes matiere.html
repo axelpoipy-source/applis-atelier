@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commandes matière</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAMR0lEQVR4nN2bf5RV1XXHP/uc++57b978YEAGMSoqtWiUX5kUGK1iXMFSxawqGdCVuIwN+cGKCYku66/acbIaNdpWU4uaxEiaxBBhVYz1V7WREgEBlyIEUlChQMsIDDDMjzfv171n94/3ZpiBgXmDMzDwXeuut96959x79vecs/c++5wNxUAR6qZ61E31iip/ItHRTkWKKd5bIWFRrWHW4rDrzRGPTEukg5RP8zE3s39RAX7a5hrrl7V1u7+o1jJrsQP0SFWPTEAdhnocwLA7LikL4ma6olcrjBenIxWNFsvygENQQbIIuzGyDnhNMvJq80PLm4BushxetSfU1loWLw6pm+qVaTBPhG+LZ0YhAqFDnR6F0xMEATEC1gCg2bAB5ImW1uCfeHRVqlOmw6sdgvywCUvvrrnARO0C8c0UzYQQuJC82AZkcPT8YVAFHCBYYyVm0YxbJ+nwluYfvr22Q7auNboLUmCp7K5LaiQm/y7WDNNUECBikUEy3IuFoqiGEvM8ddpKJjez5cHVbxw6Ekxnhbo6w+LFYdnfTj6fmLwkyDBNBwFGvJNOeABBMOJpJghRLSPqLam455IJ+ald1ym36SwO8PXqCGIWGmuGai4MEBn8Zq83iFgCF4oxCbX6m5F11SUdT6CDgEW1hvp6V1YVvdXE/erCsD/5he+AiNV0EEjcH9MW+ndSX+9YVGsgz4IADK+bmsiE2Q+w9nQCp0iX6XEqQFGsqDptJciNbn3onX0oYqibagHNhtnpEvVGEoTulBMe8johdGpiXoWayHUA3D/VdgqqKtciogw+C9+fUECN0RkAXFSlgiIIWnZvzTrje+M0F4Qg9sS2c4CgOCLGaC7c2ur5Y6hfFhgE5fZpCREZkffwBquT0y8QnIIwvDQbVkLBCpS71qiqxvKO1Elo84uFAAoCfhhmo1AgQKLeqT73D4dnFKAoW593quS4jA2niurx64teCRARnHO0ZlMcbNdANDDPbszziXo+TntcvfY7jkqAiJANcsQiPtPOmULERgasIaqKCGzas43tTQ0k/DjuOIyEoxAgOHXEIz5Lbn6My8+rHvDGADQmm/jCgu+wdud/E4/EB3wkHNHjs0Zoy7Qz+exxXH5eNaELceoG9MqGOYYnKrmpegaZbDqvdwYYveoAz3g4dYgIRgbWQzaSV4CCHLeYS68EKIoRc9yUknQRXJBu/4+ET2I1BvWSN9CQXBgctYwAEesds8IcvASoUhYt6Zx2PQko5EOVTakWYl70mEbpoCTAGguZJN+/6ltcd/GVhOpI+PHuhVRRoDndxo3P3snvt77LkHhZIXZbPAYlAQCoUhotYUi8jGwYsLN5d7fHAuRcyPmnnc2C2d+n5vGbaMkk8W2kTyNh8BIA5FyAqvLR3h3U/MtNhXh3HlYMLek2vjHlizxx/b38tLaOv1owD7+Pztqgjvx0WIGeLIFTR1kswZMrn+PZta8w48LLuW/aNziQbCJii+/XQU1AV8ghV/6eUBpL8J0XHmJz4zbqpn2Tay++kn3JA3imuJjOSUOAEXPYBUrU82nNJPna4noCF/J07f2MHnYW7dlUUY7bSUGAqpLMpnq40rSkk0RshLc2L+e7v32YqtKh/OsNfw8IoQt73dMZ1EqwA1HPZ9zI87spwe4QzIjRLN2yhhXb3ufScybwyIzb+N6LD1MaTRzVUxzUBHQshkZVjmTNvIVHKVmI7KqSCbM4VebWzOLxFb9mx4FdRD3/iCR8YgLyK7n8y4X8XC3Gf+8rur5RVQvfVOgSrRIRYl4UgFSQxRahA46ZAKeui0Lq/ix0Dmv6X73kBXdYY7GHkBw6VzCZB81nMauDIlaDh6NDeID3Gzaxdudm0kGWMcNHUTNqPPFItFuZvkJ7+Go+YiRYsTS0NLJqx3p2tTQyvHQYU84ey1lDTu9sW19GYK8E2MJSWFVRAVfo3bUNm/n2kgdY8eFqMAaMhVyGkaedzYNXz+Pm6msJ1WEoPpiqFHq4QJx2uecZS3suwz2v/oj5K35DkEmC50OQQ/wYX5t0PQ/PuJ2K2NGVXtEEqObnc2smme/JghDWGFZse5+rnppD1I/z2Mz7uGL0Z4l6Pht2b+HR3/+SrzxzKzub93DPlV8tuiEAVixGhLZMClCsCIIQMR7tuTTXLZjH6+vfYM7Um/nSZ67h9LJhNCYP8Ny615j/5jNs+PhDXp7zBEPiZUUHsI9IgFNHabSE1TvW87M1S5g9/i+wxnAg1caNv/obzigfztJv/ZwzK0Z01rmg6ly+OPbzzFlcx71LHmDipy7gc6M/W9AJR/fMtKDUNu7eyo9XLUaiCVK5DOkgC8A9rz7O6+vfYOGcJ7hhwvSD3wQuO3ci08dcyrVPzeG7Lz7CUzPvpT2b7nEqHQoBqLjrzyudDbeKNUMIO2JSB4nIBDlGVY4kYjzSQYbt+xt4c+7PmFoIlH64dwf7kgeYPGosgpAOskz4x5l83LafMytG9Gl11tDSSDbMEbERKuNllERiWGPZ+PEHfL1mFj+eeR9OlfZcmvf+dwPjP3Uh5dEEIsIdLz/GP7z5NBedMYbQhexu20fQ3RnKKxJ1mZzT0akHVu0sSgck/Bg7m/eAQDqXpfqsT3PZuRNxqizd8g4zf3Ebze3N/N1Vc7l/2lxins9146bx0H/+hB3q+rRG922EmOfjVNmbPNCpTCOez5c/cw1OHS3pJNf/4jaWblrOpPOqeemWxxmWqOBLE6czf8VCtu77PxQlYns/3dOrmlby0Rjfi1ASiSLAGeVVBfMnPPveyzQnmyiPl/PMmhdIhxlUlVFDRiJiOjc6ir2Eg9GfiPWIej6e9Uj4capKh2LE8H7DZpZuWs7pw85kzZZ3WLl9HUYMp5VUUh5L4FlLzIsWdbSpaDulqoROscayq7Wxcwtr5tjPE4smaGlrYvaE6URtFBFhZ/OeTodF+3Id8k1VxSAks+nOETF25PlMOq+aXXt3cPHZY/mzsy7CqWN/qiWvtCk+iNsnR8ipo8SPsa5hM2t2/IEpo8ZxzYWX8fatv6SxbT9X/skkRCAXBryw8U2ifqxfoslGhFyQ5bl1/8Gl50ygMl7Oq1+dz8r/eY9Jo8YzPFGJiLB4/eu0Z1IMTUSLnnZ99lSEvIc19/kfsKt1HwATzhjDtD+twZr8ccLvvfgIG3dtoaSftrcCF1IeL+enq/6N5//wO4wIQ0sqmHHR56gqHYqI8PoHb/PYW7+ivI9xwT67wk4diUicDbs/4oon/5o7rvgKl54zEd/z2LxnG/NXPscrm96iIl5G2McA5dEggGctX154N3O3z2bWuKuoKh3KvvZmlmz4Hf+8/Nd5b9FInxyhXs3gkWDFkAoypHNphsQr8IylKdWCqlIRLyV0/b+RIpIXriXVStyPUxotIZlN0Z5ppyxehpFehe+7GTwSQnXEPJ94JEbgAoIgoCyaKJynHphdpA7hhiaGEKojlUsTMV7+vwuPaYfIA9BMIJT0fQ3rVEHDgr9f0LzH4WxDxxy3YlG0z3sBhZccPCnaUh7NCpIpPOqzCB2LluONPn9TO39zJrRZyBMg1C9LAnuwJ0WI8JNAsYIie5Ot2SaAzpOiiq4XKwrHaRv4hEBVrFGBjfzk3RyLag92ucBLoF3D7qci8m4lvAzAxj1iqF8WAtgg+4qmgr1YY9Ce82tOcijGGJcK2kIXPp+/tczldxcW1dqmH77bDPKoxDxBT8Fp4DSUuGdE9cnkg6t3s6jWUo87uMtUVyfwX355mHtXfPtpzQQhcoqcGVYNxbfWBW57xATj9vOXbdxfrwjaoQPyBqJ+WTrE3aChS+IZi2r/+bInCqoh1hhVcuS4cX/9mhb++MeOJU3PSVPld0+eRsx7XsSUaibMASdj3pDiNJSo9RSyLh3Obnvw7RcOzRw7YtpcxV2TqzUW+bn49mJNBxC6gML2w6AlQ9FC6pxijCcxi8uFH2kuuKXtB6uXUzfVo35Zt0NHPQvSwdLt4xJlpaV3CvJNidjhqKKhwiBNnMQIYgWM4LKuSdCn5UDbA80/Wnegp5zBjmo9o67OUF/vABJ1NVUe8gVVrlZlLEqVoD5FrRsHGAqIoGgWkUYR2QDyWk7cb1P1KxsAjpQ1CseSPL2o1pZu3FPpRzLRVHt/SfHJEC+BrHjZtqxt6jbEi0ieLg4d6fOLage/WayttfkU+uKiXf8PWrUCmfDTTxcAAAAASUVORK5CYII=">
+<meta name="version" content="A">
+<style>
+:root{--b:#1240E0;--b2:#DBE4FF;--b3:#EEF2FF;--ink:#0B0D12;--mut:#5B6275;--line:#D5DAE6;--ok:#0E7C3A;--warn:#B04A00;--bg:#F6F7FB}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--b);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header h1{margin:0;font-size:21px;font-weight:700}
+header p{margin:0;opacity:.85;font-size:13px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:7px 14px;font:inherit;cursor:pointer}
+nav button.on{background:#fff;color:var(--b);border-color:#fff;font-weight:600}
+main{max-width:1250px;margin:0 auto;padding:18px 22px 60px}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:17px}
+h2 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--b);color:#fff;font-size:13px;margin-right:8px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:13px}
+.bt{background:var(--b);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.bt.sec{background:#fff;color:var(--b);border:1px solid var(--b)}
+.bt.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:400}
+.bt.ok{background:var(--ok)}
+.bt:disabled{opacity:.5;cursor:default}
+.x{background:none;border:0;color:#999;font-size:18px;cursor:pointer;padding:0 6px}
+.x:hover{color:#c00}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:#fff;color:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--b2);border-color:var(--b)}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut)}
+label.f input,label.f select,label.f textarea{color:var(--ink);font-size:15px}
+#drop{border:2px dashed var(--b);border-radius:12px;background:var(--b3);padding:22px;text-align:center;cursor:pointer}
+#drop.hov{background:var(--b2)}
+#drop b{color:var(--b)}
+table{border-collapse:collapse;width:100%}
+th{background:var(--b2);text-align:left;font-size:13px;padding:7px 8px;border:1px solid var(--line)}
+td{border:1px solid var(--line);padding:4px 6px;vertical-align:middle}
+td input,td select{width:100%;border-color:transparent;background:transparent}
+td input:hover,td select:hover{border-color:var(--line)}
+td.q input{text-align:center;font-weight:700}
+tr.grp td{background:var(--b3);font-weight:700;padding:7px 8px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--b3);color:var(--b);white-space:nowrap}
+.hint{font-size:12px;color:var(--mut);margin-top:2px}
+.warn{color:var(--warn)}
+.card{border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden;background:#fff}
+.card>.hd{background:var(--b3);padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.card>.hd h3{margin:0;font-size:16px}
+.card>.bd{padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.card .full{grid-column:1/-1}
+.card textarea{width:100%;min-height:260px;font-family:Consolas,"Cascadia Mono",monospace;font-size:14px;line-height:1.5;resize:vertical}
+.card .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sent{background:#E6F4EA!important}
+.msg{padding:8px 12px;border-radius:8px;background:#FFF4E5;color:var(--warn);margin-top:10px}
+.msg.ok{background:#E6F4EA;color:var(--ok)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.four{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{font-size:13px;display:flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:2px 9px;cursor:pointer}
+.empty{color:var(--mut);text-align:center;padding:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:9px 18px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.tab{display:none}.tab.on{display:block}
+#print{display:none}
+@media (max-width:800px){.card>.bd{grid-template-columns:1fr}}
+@media print{
+ body{background:#fff}
+ header,main,.toast{display:none!important}
+ #print{display:block}
+ @page{size:A4 portrait;margin:14mm}
+ .bon{page-break-after:always;font-size:12.5px}
+ .bon:last-child{page-break-after:auto}
+ .bon .top{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid #1240E0;padding-bottom:10px;margin-bottom:14px}
+ .bon h1{margin:0;font-size:22px;color:#1240E0}
+ .bon .box{border:1px solid #999;border-radius:6px;padding:8px 10px;min-width:220px}
+ .bon table th{background:#DBE4FF;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:12px}
+ .bon table td{padding:6px 8px;font-size:12.5px}
+ .bon .sig{margin-top:30px;display:flex;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>Commandes matière</h1><p>Fiche de débit → bon de commande par fournisseur → e-mail</p></div>
+ <nav id="nav">
+  <button type="button" data-t="cmd" class="on">Commande</button>
+  <button type="button" data-t="four">Fournisseurs</button>
+  <button type="button" data-t="hist">Historique</button>
+  <button type="button" data-t="set">Réglages</button>
+ </nav>
+</header>
+<main>
+<!-- ========== COMMANDE ========== -->
+<div class="tab on" id="t-cmd">
+ <section>
+  <h2><span class="n">1</span>Charger la fiche de débit</h2>
+  <div id="drop" tabindex="0" role="button">
+   <div style="font-size:17px"><b>Glisse ici l'Excel de la fiche de débit</b> ou clique pour le choisir</div>
+   <div class="mut">Le fichier « Debit … .xlsx » sorti par le bouton « Exporter Excel » de la fiche de débit.</div>
+  </div>
+  <input type="file" id="file" accept=".xlsx" hidden>
+  <div id="loadMsg"></div>
+  <div class="row" style="margin-top:12px">
+   <label class="f">Affaire<input id="aff" placeholder="ex. Cyclone Ø800" size="28"></label>
+   <label class="f">Livraison souhaitée<input id="livr" placeholder="ex. semaine 3" size="18"></label>
+   <span style="flex:1"></span>
+   <button class="bt ghost" type="button" id="bDemo">Essayer avec un exemple</button>
+   <button class="bt ghost" type="button" id="bClear">Tout effacer</button>
+  </div>
+ </section>
+
+ <section>
+  <h2><span class="n">2</span>Matière à commander</h2>
+  <p class="mut" style="margin:0 0 10px">Tout se modifie : quantités, désignations, fournisseur. Les tôles sont comptées en feuilles avec la marge de chute des réglages.</p>
+  <table>
+   <thead><tr><th style="width:105px">Famille</th><th>Désignation (ce que lit le fournisseur)</th><th style="width:125px">Format tôle</th><th style="width:80px">Qté</th><th style="width:95px">Unité</th><th style="width:165px">Fournisseur</th><th style="width:170px">Remarque</th><th style="width:30px"></th></tr></thead>
+   <tbody id="lines"></tbody>
+  </table>
+  <div class="row" style="margin-top:12px">
+   <button class="bt sec" type="button" id="bAdd">+ Ajouter une ligne</button>
+   <span class="mut">ou visserie :</span>
+   <select id="vType"></select>
+   <select id="vD"></select>
+   <input id="vL" type="number" min="0" placeholder="Long. mm" style="width:95px">
+   <select id="vM"></select>
+   <input id="vQ" type="number" min="1" value="10" style="width:75px" aria-label="Quantité">
+   <button class="bt sec" type="button" id="bVis">+ Visserie</button>
+  </div>
+ </section>
+
+ <section>
+  <h2><span class="n">3</span>E-mails par fournisseur</h2>
+  <p class="mut" style="margin:0 0 12px">Relis et modifie le texte, puis ouvre-le dans ta messagerie. Rien ne part tout seul : c'est toi qui cliques sur Envoyer dans Outlook ou Gmail.</p>
+  <div id="mails"></div>
+ </section>
+</div>
+
+<!-- ========== FOURNISSEURS ========== -->
+<div class="tab" id="t-four">
+ <section>
+  <h2>Mes fournisseurs</h2>
+  <p class="mut" style="margin:0 0 12px">Coche ce que chaque fournisseur te livre. L'appli range automatiquement chaque ligne chez le premier fournisseur qui correspond (famille + matière). Laisse « Matières » vide s'il fait toutes les matières.</p>
+  <div class="fgrid" id="fours"></div>
+  <div class="row" style="margin-top:12px"><button class="bt sec" type="button" id="bAddF">+ Ajouter un fournisseur</button></div>
+ </section>
+</div>
+
+<!-- ========== HISTORIQUE ========== -->
+<div class="tab" id="t-hist">
+ <section>
+  <h2>Commandes envoyées</h2>
+  <p class="mut" style="margin:0 0 12px">Une commande arrive ici quand tu cliques « Marquer comme envoyée ».</p>
+  <div id="hist"></div>
+ </section>
+</div>
+
+<!-- ========== REGLAGES ========== -->
+<div class="tab" id="t-set">
+ <section>
+  <h2>Mon entreprise (pour la signature et le bon)</h2>
+  <div class="row" style="align-items:flex-start">
+   <label class="f">Société<input data-s="soc" size="26"></label>
+   <label class="f">Nom<input data-s="nom" size="22"></label>
+   <label class="f">Téléphone<input data-s="tel" size="16"></label>
+   <label class="f">E-mail<input data-s="mail" size="24"></label>
+  </div>
+  <div class="row" style="margin-top:10px;align-items:flex-start">
+   <label class="f" style="flex:1">Adresse de livraison<textarea data-s="adr" rows="3" style="width:100%"></textarea></label>
+  </div>
+ </section>
+ <section>
+  <h2>Calcul des quantités</h2>
+  <div class="row" style="align-items:flex-start">
+   <label class="f">Marge de chute tôles (%)<input data-s="chute" type="number" min="0" max="200" style="width:120px"></label>
+   <label class="f">Format de tôle préféré<select data-s="fmtPref" id="sFmt"></select></label>
+   <label class="f">Formats disponibles (L×l en mm, séparés par des virgules)<input data-s="formats" size="46"></label>
+   <label class="f">Longueur de barre par défaut (m)<input data-s="barre" type="number" min="1" step="0.5" style="width:120px"></label>
+  </div>
+  <p class="hint">Nombre de feuilles = surface nette × (1 + marge) ÷ surface d'une feuille, arrondi au-dessus. Si une pièce ne rentre pas dans le format préféré, l'appli prend le plus petit format où elle rentre.</p>
+ </section>
+ <section>
+  <h2>Numéros de commande</h2>
+  <div class="row">
+   <label class="f">Préfixe<input data-s="prefix" size="10"></label>
+   <label class="f">Prochain numéro<input data-s="next" type="number" min="1" style="width:120px"></label>
+  </div>
+ </section>
+ <section>
+  <h2>Sauvegarde</h2>
+  <p class="mut" style="margin:0 0 10px">Tout est gardé dans ce navigateur, sur ce PC. Fais une sauvegarde de temps en temps (fournisseurs, réglages, historique) pour pouvoir la recharger ailleurs.</p>
+  <div class="row"><button class="bt sec" type="button" id="bSave">Enregistrer une sauvegarde</button><button class="bt sec" type="button" id="bLoad">Recharger une sauvegarde</button><input type="file" id="fLoad" accept=".json" hidden></div>
+ </section>
+</div>
+</main>
+<div id="print"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(typeof v==='number')return v;const n=parseFloat(String(v??'').replace(/\s/g,'').replace(',','.'));return isNaN(n)?0:n};
+const fr=(n,d=2)=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:d});
+const uid=()=>Math.random().toString(36).slice(2,10);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+const today=()=>{const d=new Date();return`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`};
+
+// ---------- données ----------
+const FAMS={tole:'Tôles',tube:'Tubes',profile:'Profilés',barre:'Barres / plats',massif:'Brut massif',visserie:'Visserie',autre:'Autre'};
+const UNITS=['feuille','barre','pc','m','kg','boîte','lot'];
+const VTYPES=['Vis tête hexagonale ISO 4017','Vis CHC ISO 4762','Vis tête fraisée ISO 10642','Écrou hexagonal ISO 4032','Écrou frein nylstop ISO 7040','Rondelle plate ISO 7089','Rondelle large NF E 25-513','Tige filetée DIN 976','Goujon à souder'];
+const VDIAM=['M4','M5','M6','M8','M10','M12','M14','M16','M20','M24'];
+const VMAT=['Inox A2','Inox A4','Acier 8.8 zingué','Acier 8.8 brut','Acier 10.9'];
+const KEY='commandes-matiere-v1';
+const DEF={set:{soc:'',nom:'',tel:'',mail:'',adr:'',chute:25,fmtPref:'3000x1500',formats:'2000x1000, 2500x1250, 3000x1500, 4000x2000',barre:6,prefix:'CMD',next:1},
+ fours:[{id:'f1',nom:'Fournisseur tôles (à renommer)',email:'',contact:'',fams:['tole'],mats:''},{id:'f2',nom:'Fournisseur tubes et profilés (à renommer)',email:'',contact:'',fams:['tube','profile','barre','massif'],mats:''},{id:'f3',nom:'Fournisseur visserie (à renommer)',email:'',contact:'',fams:['visserie'],mats:''}],
+ cur:{aff:'',livr:'',src:'',lines:[],mails:{}},hist:[]};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!S||!S.set)S=structuredClone(DEF);
+S.set={...DEF.set,...S.set};S.cur={...DEF.cur,...S.cur};S.hist=S.hist||[];S.fours=S.fours||[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Sauvegarde impossible dans ce navigateur')}}
+
+// ---------- lecture xlsx (sans internet) ----------
+async function inflate(bytes){const ds=new DecompressionStream('deflate-raw');const st=new Blob([bytes]).stream().pipeThrough(ds);return new Uint8Array(await new Response(st).arrayBuffer())}
+async function unzip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf),td=new TextDecoder();let e=-1;
+ for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error('ce n\'est pas un fichier Excel (.xlsx)');
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={};
+ for(let k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)break;const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+  const name=td.decode(u8.subarray(p+46,p+46+nl));const d0=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);const raw=u8.subarray(d0,d0+cs);
+  files[name]={m,raw};p+=46+nl+xl+cl}
+ return async name=>{const f=files[name];if(!f)return null;const b=f.m===0?f.raw:await inflate(f.raw);return td.decode(b)}}
+const xml=s=>new DOMParser().parseFromString(s,'application/xml');
+const colIdx=r=>{const m=/^([A-Z]+)/.exec(r);let n=0;for(const c of m[1])n=n*26+c.charCodeAt(0)-64;return n-1};
+async function readXlsx(buf){const get=await unzip(buf);const wb=xml(await get('xl/workbook.xml')||'');const rels=xml(await get('xl/_rels/workbook.xml.rels')||'');
+ const rmap={};for(const r of rels.getElementsByTagName('Relationship'))rmap[r.getAttribute('Id')]=r.getAttribute('Target');
+ const ssx=await get('xl/sharedStrings.xml');const ss=ssx?[...xml(ssx).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].filter(t=>t.parentNode.nodeName!=='rPh').map(t=>t.textContent).join('')):[];
+ const sheets={};
+ for(const sh of wb.getElementsByTagName('sheet')){const rid=sh.getAttribute('r:id')||sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');let t=rmap[rid];if(!t)continue;t=t.replace(/^\/?xl\//,'').replace(/^\//,'');
+  const sx=await get('xl/'+t);if(!sx)continue;const rows=[];
+  for(const row of xml(sx).getElementsByTagName('row')){const ri=+row.getAttribute('r')-1,arr=[];
+   for(const c of row.getElementsByTagName('c')){const ty=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];let val;
+    if(ty==='s')val=ss[+v?.textContent]??'';else if(ty==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');else if(ty==='str'||ty==='e')val=v?.textContent??'';else if(ty==='b')val=v?.textContent==='1';else val=v?(isNaN(+v.textContent)?v.textContent:+v.textContent):'';
+    arr[colIdx(c.getAttribute('r'))]=val}
+   rows[ri]=arr}
+  sheets[sh.getAttribute('name')]=Array.from(rows,r=>r||[])}
+ return sheets}
+
+// ---------- interprétation de la fiche de débit ----------
+const famOfSection=s=>/^tube/i.test(s)?'tube':/^(IPE|IPN|HEA|HEB|HEM|UPN|UPE|UAP|L\s|L\d|Corni|T\s|T\d)/i.test(s)?'profile':'barre';
+function fmts(){return String(S.set.formats).split(/[,;]/).map(s=>s.trim().toLowerCase().replace(/\s/g,'').replace('×','x')).filter(s=>/^\d+x\d+$/.test(s)).map(s=>{const[a,b]=s.split('x').map(Number);return{k:s,L:Math.max(a,b),l:Math.min(a,b)}}).sort((a,b)=>a.L*a.l-b.L*b.l)}
+const fits=(f,L,l)=>Math.max(L,l)<=f.L&&Math.min(L,l)<=f.l;
+function pickFmt(L,l){const F=fmts();const pref=F.find(f=>f.k===String(S.set.fmtPref).replace('×','x'));if(pref&&fits(pref,L||0,l||0))return pref.k;const f=F.find(f=>fits(f,L||0,l||0));return f?f.k:(F[F.length-1]||{k:''}).k}
+function fmtTxt(k){const[a,b]=String(k).split('x');return a&&b?`${a} × ${b}`:''}
+function toleQte(ln){const f=fmts().find(f=>f.k===ln.fmt);if(!f||!ln.surf)return ln.qte||1;return Math.max(1,Math.ceil(ln.surf*(1+num(S.set.chute)/100)/(f.L*f.l/1e6)))}
+function toleDes(ln){return`Tôle ${ln.mat} ép. ${fr(ln.ep,1)} mm${ln.fmt?' — format '+fmtTxt(ln.fmt):''}`}
+function toleRem(ln){const f=fmts().find(f=>f.k===ln.fmt);let r=`besoin net ${fr(ln.surf)} m²`;if(f&&ln.maxL&&!fits(f,ln.maxL,ln.maxl))r+=` · ATTENTION pièce ${fr(ln.maxL,0)}×${fr(ln.maxl,0)} hors format`;return r}
+
+function findBlock(rows,title){const i=rows.findIndex(r=>String(r[0]||'').trim()===title);if(i<0)return null;const head=(rows[i+1]||[]).map(h=>String(h||'').trim());const out=[];
+ for(let j=i+2;j<rows.length;j++){const r=rows[j];if(!r||!r.some(v=>v!==''&&v!=null))break;out.push(Object.fromEntries(head.map((h,k)=>[h,r[k]])))}return out}
+function parseFiche(sh){
+ const bur=Object.entries(sh).find(([n])=>/^bureau/i.test(n));
+ if(!bur)throw new Error('je ne trouve pas l\'onglet « Bureau (masses, DXF) ». Vérifie que c\'est bien l\'Excel exporté par la fiche de débit.');
+ const R=bur[1];let aff='';const m=/Détail bureau · (.*?) · indice ([^·]+)/.exec(String(R[0]?.[0]||''));if(m)aff=m[1].trim()+' (ind. '+m[2].trim()+')';
+ // tableau principal : dimensions max des tôles, pièces massives
+ const hi=R.findIndex(r=>r[0]==='Rep.'&&r.includes('Type'));const H=hi>=0?R[hi].map(String):[];const ci=n=>H.indexOf(n);
+ const maxT=new Map(),mass=new Map();
+ if(hi>=0)for(let j=hi+1;j<R.length;j++){const r=R[j];if(!r||r[ci('Désignation')]==='TOTAL'||r[1]==='TOTAL')break;if(!r[ci('Type')])continue;
+  const ty=String(r[ci('Type')]),mat=String(r[ci('Matière')]||''),q=num(r[ci('Qté')]);
+  if(/tôle|virole/i.test(ty)){const k=num(r[ci('Ép. mm')])+'|'+mat,e=maxT.get(k)||{L:0,l:0},L=num(r[ci('Longueur mm')]),l=num(r[ci('Largeur mm')]);e.L=Math.max(e.L,Math.max(L,l));e.l=Math.max(e.l,Math.min(L,l));maxT.set(k,e)}
+  else if(/massive/i.test(ty)){const d=String(r[ci('Débit')]||'').replace(/^Bloc\s*/,'');const k=d+'|'+mat,e=mass.get(k)||{d,mat,q:0,des:[]};e.q+=q;e.des.push(String(r[ci('Désignation')]||''));mass.set(k,e)}}
+ const L=[];
+ for(const t of findBlock(R,'Tôles par épaisseur')||[]){const ep=num(t['Épaisseur']),mat=String(t['Matière']||''),surf=num(t['Surface m²']),mx=maxT.get(ep+'|'+mat)||{L:0,l:0};
+  const ln={id:uid(),fam:'tole',ep,mat,surf,maxL:mx.L,maxl:mx.l,unit:'feuille',auto:true};ln.fmt=pickFmt(mx.L,mx.l);ln.qte=toleQte(ln);ln.des=toleDes(ln);ln.rem=toleRem(ln);L.push(ln)}
+ for(const b of findBlock(R,'Tubes, profilés et barres par section')||[]){const sec=String(b['Section']||''),mat=String(b['Matière']||''),lm=num(b['Longueur m']);
+  let lb=num(b['Barre'])||num(S.set.barre);if(lb>100)lb/=1000;
+  const nbTxt=String(b['Nb barres']??b['Barres 6 m']??'');let nb=0,over=0;const mm=/(\d+)(?:\s*\+\s*(\d+)\s*hors)?/.exec(nbTxt);if(mm){nb=+mm[1];over=+(mm[2]||0)}if(!nb)nb=Math.max(1,Math.ceil(lm*1.05/lb));
+  const rem=`${fr(lm)} m à débiter`+(over?` · ${over} pièce(s) plus longue(s) que ${fr(lb)} m : barre spéciale à prévoir`:'');
+  L.push({id:uid(),fam:famOfSection(sec),sec,mat,lm,lb,qte:nb+over,unit:'barre',des:`${sec} — ${mat} — barres de ${fr(lb)} m`,rem})}
+ for(const e of mass.values())L.push({id:uid(),fam:'massif',mat:e.mat,qte:e.q,unit:'pc',des:`Brut ${e.d} mm — ${e.mat}`,rem:[...new Set(e.des)].slice(0,3).join(', ')});
+ if(!L.length)throw new Error('la fiche ne contient pas de tôles, barres ou pièces massives.');
+ return{aff,lines:L}}
+
+// ---------- fournisseur auto ----------
+function autoFour(ln){const mat=String(ln.mat||'').toLowerCase();
+ const ok=f=>(f.fams||[]).includes(ln.fam)&&(!String(f.mats||'').trim()||String(f.mats).toLowerCase().split(/[,;]/).map(s=>s.trim()).filter(Boolean).some(m=>mat.includes(m)||m.includes(mat)&&mat));
+ return(S.fours.find(ok)||{}).id||''}
+
+// ---------- lignes ----------
+function renderLines(){const tb=$('lines');const L=S.cur.lines;
+ if(!L.length){tb.innerHTML='<tr><td colspan="8" class="empty">Charge une fiche de débit, ou ajoute des lignes à la main.</td></tr>';renderMails();return}
+ const fo=S.fours.map(f=>[f.id,f.nom]);const F=fmts();
+ tb.innerHTML=L.map(l=>`<tr data-id="${l.id}">
+  <td><select data-k="fam">${Object.entries(FAMS).map(([k,v])=>`<option value="${k}"${k===l.fam?' selected':''}>${v}</option>`).join('')}</select></td>
+  <td><input data-k="des" value="${esc(l.des)}" title="${esc(l.des)}"></td>
+  <td>${l.fam==='tole'?`<select data-k="fmt">${F.map(f=>`<option value="${f.k}"${f.k===l.fmt?' selected':''}>${fmtTxt(f.k)}</option>`).join('')}</select>`:''}</td>
+  <td class="q"><input data-k="qte" type="number" min="0" step="any" value="${esc(l.qte)}"></td>
+  <td><select data-k="unit">${UNITS.map(u=>`<option${u===l.unit?' selected':''}>${u}</option>`).join('')}</select></td>
+  <td><select data-k="four"><option value="">— à choisir —</option>${fo.map(([id,n])=>`<option value="${id}"${id===l.four?' selected':''}>${esc(n)}</option>`).join('')}</select></td>
+  <td><input data-k="rem" value="${esc(l.rem||'')}" class="${/ATTENTION|spéciale/.test(l.rem||'')?'warn':''}"></td>
+  <td><button class="x" type="button" data-del title="Supprimer la ligne">×</button></td></tr>`).join('');
+ renderMails()}
+$('lines').addEventListener('change',e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;const l=S.cur.lines.find(x=>x.id===tr.dataset.id),k=e.target.dataset.k;if(!l||!k)return;
+ let v=e.target.value;if(k==='qte')v=num(v);l[k]=v;
+ if(k==='fmt'){l.qte=toleQte(l);if(l.auto)l.des=toleDes(l);l.rem=toleRem(l)}
+ if(k==='des')l.auto=false;
+ if(k==='fam'&&!l.four)l.four=autoFour(l);
+ touchMails();save();renderLines()});
+$('lines').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const id=e.target.closest('tr').dataset.id;S.cur.lines=S.cur.lines.filter(x=>x.id!==id);touchMails();save();renderLines()});
+$('bAdd').addEventListener('click',()=>{const l={id:uid(),fam:'autre',des:'',qte:1,unit:'pc',rem:''};S.cur.lines.push(l);save();renderLines();setTimeout(()=>document.querySelector(`tr[data-id="${l.id}"] [data-k="des"]`)?.focus(),0)});
+$('vType').innerHTML=VTYPES.map(v=>`<option>${v}</option>`).join('');$('vD').innerHTML=VDIAM.map(v=>`<option${v==='M10'?' selected':''}>${v}</option>`).join('');$('vM').innerHTML=VMAT.map(v=>`<option>${v}</option>`).join('');
+$('bVis').addEventListener('click',()=>{const t=$('vType').value,d=$('vD').value,Lg=num($('vL').value),m=$('vM').value,q=num($('vQ').value)||1;
+ const noL=/Écrou|Rondelle/.test(t);const des=`${t.replace(/ (ISO|DIN|NF).*$/,'')} ${d}${!noL&&Lg?' × '+Lg:''} — ${m}${/(ISO|DIN|NF)/.test(t)?' — '+t.match(/(ISO|DIN|NF).*$/)[0]:''}`;
+ const l={id:uid(),fam:'visserie',mat:m,des,qte:q,unit:'pc',rem:''};l.four=autoFour(l);S.cur.lines.push(l);touchMails();save();renderLines();toast('Visserie ajoutée')});
+
+// ---------- chargement ----------
+async function loadFile(f){const box=$('loadMsg');box.innerHTML='';
+ try{if(!window.DecompressionStream)throw new Error('ce navigateur est trop ancien : ouvre l\'appli avec Edge ou Chrome.');
+  const sh=await readXlsx(await f.arrayBuffer());const r=parseFiche(sh);
+  if(S.cur.lines.length&&!confirmReplace())return;
+  r.lines.forEach(l=>l.four=autoFour(l));
+  S.cur={aff:r.aff||S.cur.aff,livr:S.cur.livr,src:f.name,lines:r.lines,mails:{}};save();$('aff').value=S.cur.aff;renderLines();
+  box.innerHTML=`<div class="msg ok">« ${esc(f.name)} » chargé : ${r.lines.length} lignes de matière.</div>`}
+ catch(e){console.log(e);box.innerHTML=`<div class="msg">Lecture impossible : ${esc(e.message||e)}</div>`}}
+function confirmReplace(){return true}
+$('drop').addEventListener('click',()=>$('file').click());
+$('drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}});
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadFile(f);e.target.value=''});
+['dragenter','dragover'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.add('hov')}));
+['dragleave','drop'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.remove('hov')}));
+$('drop').addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)loadFile(f)});
+$('aff').addEventListener('input',e=>{S.cur.aff=e.target.value;touchMails();save();renderMails()});
+$('livr').addEventListener('input',e=>{S.cur.livr=e.target.value;touchMails();save();renderMails()});
+$('bClear').addEventListener('click',()=>{S.cur={aff:'',livr:'',src:'',lines:[],mails:{}};save();$('aff').value='';$('livr').value='';$('loadMsg').innerHTML='';renderLines();toast('Commande effacée')});
+$('bDemo').addEventListener('click',()=>{const T=[{ep:3,mat:'Inox 304L',surf:6.4,maxL:2512,maxl:1100},{ep:5,mat:'Inox 304L',surf:1.2,maxL:800,maxl:800}];
+ const L=T.map(t=>{const l={id:uid(),fam:'tole',...t,unit:'feuille',auto:true};l.fmt=pickFmt(t.maxL,t.maxl);l.qte=toleQte(l);l.des=toleDes(l);l.rem=toleRem(l);return l});
+ L.push({id:uid(),fam:'tube',sec:'Tube rond Ø42,4×2',mat:'Inox 304L',qte:3,unit:'barre',des:'Tube rond Ø42,4×2 — Inox 304L — barres de 6 m',rem:'15,2 m à débiter'},
+  {id:uid(),fam:'profile',sec:'L 40×40×4',mat:'Inox 304L',qte:2,unit:'barre',des:'L 40×40×4 — Inox 304L — barres de 6 m',rem:'9,6 m à débiter'},
+  {id:uid(),fam:'visserie',mat:'Inox A2',qte:24,unit:'pc',des:'Vis tête hexagonale M10 × 30 — Inox A2 — ISO 4017',rem:''},
+  {id:uid(),fam:'visserie',mat:'Inox A2',qte:24,unit:'pc',des:'Écrou hexagonal M10 — Inox A2 — ISO 4032',rem:''});
+ L.forEach(l=>l.four=autoFour(l));S.cur={aff:'Exemple cyclone Ø800 (ind. A)',livr:'',src:'exemple',lines:L,mails:{}};save();$('aff').value=S.cur.aff;renderLines();toast('Exemple chargé')});
+
+// ---------- e-mails ----------
+function groupsByFour(){const g=new Map();for(const l of S.cur.lines){if(!(num(l.qte)>0))continue;const k=l.four||'';if(!g.has(k))g.set(k,[]);g.get(k).push(l)}return g}
+const plur=(u,q)=>q>1&&!/s$/.test(u)&&!['kg','m'].includes(u)?u+'s':u;
+function mailRem(l){return String(l.rem||'').split(' · ').filter(x=>x&&!/^besoin net|m à débiter$/.test(x)).join(' · ')}
+function lineTxt(l){const r=mailRem(l);return`- ${fr(num(l.qte),2)} ${plur(l.unit,num(l.qte))} : ${l.des}${r?' ('+r+')':''}`}
+function num0(i){return`${S.set.prefix||'CMD'}-${new Date().getFullYear()}-${String(num(S.set.next)+i).padStart(3,'0')}`}
+function genMail(f,lines,kind,no){const s=S.set,dem=kind==='prix',aff=S.cur.aff;
+ const su=`${dem?'Demande de prix':'Commande'} ${no}${aff?' — '+aff:''}${s.soc?' — '+s.soc:''}`;
+ const b=[`Bonjour${f.contact?' '+f.contact:''},`,'',
+  dem?`Pourriez-vous nous faire une offre de prix et de délai pour la matière suivante${aff?' (affaire '+aff+')':''} :`:`Merci de bien vouloir nous livrer la matière suivante${aff?' pour l\'affaire '+aff:''} :`,'',
+  ...lines.map(lineTxt),'',
+  `Notre référence : ${no}`];
+ if(S.cur.livr)b.push(`Livraison souhaitée : ${S.cur.livr}`);
+ if(s.adr)b.push('','Adresse de livraison :',...s.adr.split('\n'));
+ b.push('',dem?'Merci de nous indiquer le prix et le délai par retour.':'Merci de nous confirmer la commande, le prix et le délai par retour.','','Cordialement,','');
+ [s.nom,s.soc,s.tel,s.mail].filter(Boolean).forEach(x=>b.push(x));
+ return{su,body:b.join('\n').replace(/\n+$/,'')}}
+function touchMails(){for(const m of Object.values(S.cur.mails))m.stale=true}
+function mailState(fid,i){const f=S.fours.find(x=>x.id===fid)||{nom:'Sans fournisseur',email:'',contact:''};const lines=groupsByFour().get(fid)||[];
+ let m=S.cur.mails[fid];if(!m){m=S.cur.mails[fid]={kind:'cmd',no:num0(i),edited:false,to:f.email||''}}
+ if(!m.to&&f.email)m.to=f.email;
+ if(!m.edited||m.body==null){const g=genMail(f,lines,m.kind,m.no);m.su=g.su;m.body=g.body;m.stale=false}
+ return{f,lines,m}}
+function renderMails(){const g=groupsByFour();const box=$('mails');
+ if(!g.size){box.innerHTML='<div class="empty">Les e-mails apparaîtront ici dès qu\'il y aura des lignes.</div>';return}
+ let i=0;const used=new Set(Object.values(S.cur.mails).map(m=>m.no));
+ box.innerHTML=[...g.keys()].sort((a,b)=>(a===''?1:0)-(b===''?1:0)).map(fid=>{if(fid===''){const L=g.get('');return`<div class="card"><div class="hd"><h3 class="warn">${L.length} ligne(s) sans fournisseur</h3><span class="mut">Choisis un fournisseur dans le tableau au-dessus, ou coche la famille chez un fournisseur dans l'onglet Fournisseurs.</span></div></div>`}
+  if(!S.cur.mails[fid]){while(used.has(num0(i)))i++;}const{f,lines,m}=mailState(fid,i);used.add(m.no);i++;
+  return`<div class="card${m.sent?' sent':''}" data-f="${fid}"><div class="hd"><h3>${esc(f.nom)}</h3><span class="tag">${lines.length} ligne${lines.length>1?'s':''}</span><span class="tag">${esc(m.no)}</span>
+   <span style="flex:1"></span><label class="mut">Type <select data-m="kind"><option value="cmd"${m.kind==='cmd'?' selected':''}>Commande</option><option value="prix"${m.kind==='prix'?' selected':''}>Demande de prix</option></select></label>
+   ${m.sent?'<span class="tag" style="background:#C8EBD3;color:#0E7C3A">Envoyée le '+esc(m.sent)+'</span>':''}</div>
+   <div class="bd">
+    <label class="f">À (adresse e-mail)<input data-m="to" type="email" value="${esc(m.to)}" placeholder="adresse du fournisseur">${!f.email?'<span class="hint">Astuce : enregistre l\'adresse dans l\'onglet Fournisseurs.</span>':''}</label>
+    <label class="f">Objet<input data-m="su" value="${esc(m.su)}"></label>
+    <label class="f full">Texte de l'e-mail (modifiable)<textarea data-m="body" spellcheck="true">${esc(m.body)}</textarea></label>
+    ${m.edited&&m.stale?'<div class="full msg">Tu as modifié le texte et les lignes ont changé depuis. Clique « Refaire le texte » pour reprendre les nouvelles lignes (tes modifications seront perdues).</div>':''}
+    <div class="full acts">
+     <button class="bt" type="button" data-a="mailto">Ouvrir dans ma messagerie (Outlook…)</button>
+     <button class="bt sec" type="button" data-a="gmail">Ouvrir dans Gmail</button>
+     <button class="bt ghost" type="button" data-a="copy">Copier le texte</button>
+     <button class="bt ghost" type="button" data-a="print">Bon de commande PDF</button>
+     <button class="bt ghost" type="button" data-a="regen">Refaire le texte</button>
+     <span style="flex:1"></span>
+     <button class="bt ok" type="button" data-a="sent">${m.sent?'Déjà envoyée':'Marquer comme envoyée'}</button>
+    </div>
+    <div class="full hint">Le PDF du bon de commande : clique « Bon de commande PDF », choisis « Enregistrer au format PDF », puis joins-le à l'e-mail si tu veux.</div>
+   </div></div>`}).join('')+(g.size>1?'<div class="row"><button class="bt ghost" type="button" id="bPrintAll">Imprimer tous les bons de commande</button></div>':'');
+ $('bPrintAll')?.addEventListener('click',()=>printBons([...groupsByFour().keys()].filter(Boolean)));
+ save()}
+$('mails').addEventListener('input',e=>{const c=e.target.closest('.card[data-f]'),k=e.target.dataset.m;if(!c||!k||k==='kind')return;const m=S.cur.mails[c.dataset.f];m[k]=e.target.value;if(k!=='to')m.edited=true;save()});
+$('mails').addEventListener('change',e=>{const c=e.target.closest('.card[data-f]');if(!c||e.target.dataset.m!=='kind')return;const m=S.cur.mails[c.dataset.f];m.kind=e.target.value;m.edited=false;save();renderMails()});
+$('mails').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const fid=b.closest('.card').dataset.f,m=S.cur.mails[fid],a=b.dataset.a;
+ if(a==='mailto'){const body=m.body.replace(/\r?\n/g,'\r\n');let url=`mailto:${encodeURIComponent(m.to||'').replace(/%40/g,'@')}?subject=${encodeURIComponent(m.su)}&body=${encodeURIComponent(body)}`;
+  if(url.length>1900){try{await navigator.clipboard.writeText(m.body)}catch{}url=`mailto:${encodeURIComponent(m.to||'').replace(/%40/g,'@')}?subject=${encodeURIComponent(m.su)}&body=${encodeURIComponent('(Colle ici le texte : Ctrl+V)')}`;toast('Texte long : il est copié, colle-le dans le mail avec Ctrl+V')}
+  location.href=url}
+ else if(a==='gmail'){window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(m.to||'')}&su=${encodeURIComponent(m.su)}&body=${encodeURIComponent(m.body)}`,'_blank','noopener')}
+ else if(a==='copy'){try{await navigator.clipboard.writeText(`Objet : ${m.su}\n\n${m.body}`);toast('Texte copié')}catch{toast('Copie refusée par le navigateur')}}
+ else if(a==='print')printBons([fid]);
+ else if(a==='regen'){m.edited=false;renderMails();toast('Texte refait')}
+ else if(a==='sent'){if(m.sent)return;const f=S.fours.find(x=>x.id===fid)||{};m.sent=today();
+  S.hist.unshift({no:m.no,date:m.sent,four:f.nom||'',to:m.to,aff:S.cur.aff,kind:m.kind,su:m.su,body:m.body,lines:(groupsByFour().get(fid)||[]).map(l=>({des:l.des,qte:l.qte,unit:l.unit,rem:l.rem}))});
+  const n=+(/(\d+)$/.exec(m.no)||[0,0])[1];if(n>=num(S.set.next))S.set.next=n+1;save();renderMails();renderHist();toast('Commande rangée dans l\'historique')}});
+
+// ---------- bon de commande imprimable ----------
+function bonHtml(o){const s=S.set;return`<div class="bon"><div class="top"><div><h1>${o.kind==='prix'?'DEMANDE DE PRIX':'BON DE COMMANDE'}</h1><div style="font-size:16px;font-weight:700;margin-top:4px">N° ${esc(o.no)}</div><div>Date : ${esc(o.date)}</div>${o.aff?`<div>Affaire : <b>${esc(o.aff)}</b></div>`:''}${o.livr?`<div>Livraison souhaitée : ${esc(o.livr)}</div>`:''}</div>
+ <div style="display:flex;flex-direction:column;gap:8px"><div class="box"><b>${esc(s.soc||'Mon entreprise')}</b><br>${esc(s.nom)}${s.tel?'<br>'+esc(s.tel):''}${s.mail?'<br>'+esc(s.mail):''}</div><div class="box"><span style="color:#666">Fournisseur</span><br><b>${esc(o.four)}</b>${o.to?'<br>'+esc(o.to):''}</div></div></div>
+ <table><thead><tr><th style="width:40px">N°</th><th>Désignation</th><th style="width:70px;text-align:center">Qté</th><th style="width:70px">Unité</th><th style="width:30%">Remarque</th></tr></thead><tbody>
+ ${o.lines.map((l,i)=>`<tr><td style="text-align:center">${i+1}</td><td>${esc(l.des)}</td><td style="text-align:center;font-weight:700">${fr(num(l.qte),2)}</td><td>${esc(plur(l.unit,num(l.qte)))}</td><td>${esc(l.rem||'')}</td></tr>`).join('')}</tbody></table>
+ ${s.adr?`<div style="margin-top:16px"><b>Adresse de livraison :</b><br>${esc(s.adr).replace(/\n/g,'<br>')}</div>`:''}
+ <div class="sig"><div>Merci de confirmer prix et délai par retour.</div><div>Bon pour commande : ____________________</div></div></div>`}
+function printBons(fids){const g=groupsByFour();$('print').innerHTML=fids.map(fid=>{const{f,lines,m}=mailState(fid,0);return bonHtml({no:m.no,date:today(),aff:S.cur.aff,livr:S.cur.livr,four:f.nom,to:m.to,kind:m.kind,lines})}).join('');setTimeout(()=>window.print(),50)}
+
+// ---------- fournisseurs ----------
+function renderFours(){$('fours').innerHTML=S.fours.map(f=>`<div class="four" data-id="${f.id}">
+ <div class="row"><input data-k="nom" value="${esc(f.nom)}" style="flex:1;font-weight:700" aria-label="Nom"><button class="x" type="button" data-del title="Supprimer">×</button></div>
+ <label class="f">E-mail<input data-k="email" type="email" value="${esc(f.email)}"></label>
+ <label class="f">Contact (pour « Bonjour … »)<input data-k="contact" value="${esc(f.contact)}" placeholder="ex. Monsieur Martin"></label>
+ <div class="mut">Ce qu'il me livre :</div>
+ <div class="chips">${Object.entries(FAMS).map(([k,v])=>`<label><input type="checkbox" data-fam="${k}"${(f.fams||[]).includes(k)?' checked':''}>${v}</label>`).join('')}</div>
+ <label class="f">Matières (vide = toutes)<input data-k="mats" value="${esc(f.mats)}" placeholder="ex. inox, 304L, 316L"></label></div>`).join('')||'<div class="empty">Aucun fournisseur.</div>'}
+$('fours').addEventListener('input',e=>{const c=e.target.closest('.four');if(!c)return;const f=S.fours.find(x=>x.id===c.dataset.id);if(e.target.dataset.k){f[e.target.dataset.k]=e.target.value;save()}});
+$('fours').addEventListener('change',e=>{const c=e.target.closest('.four');if(!c)return;const f=S.fours.find(x=>x.id===c.dataset.id);
+ if(e.target.dataset.fam){const k=e.target.dataset.fam;f.fams=(f.fams||[]).filter(x=>x!==k);if(e.target.checked)f.fams.push(k)}
+ if(e.target.dataset.k==='email')for(const m of Object.entries(S.cur.mails))if(m[0]===f.id&&!m[1].sent)m[1].to=f.email;
+ S.cur.lines.forEach(l=>{if(!l.four)l.four=autoFour(l)});save();renderLines()});
+$('fours').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const id=e.target.closest('.four').dataset.id;const f=S.fours.find(x=>x.id===id);
+ if(!confirm(`Supprimer « ${f.nom} » ?`))return;S.fours=S.fours.filter(x=>x.id!==id);S.cur.lines.forEach(l=>{if(l.four===id)l.four=autoFour({...l,four:''})});delete S.cur.mails[id];save();renderFours();renderLines()});
+$('bAddF').addEventListener('click',()=>{S.fours.push({id:uid(),nom:'Nouveau fournisseur',email:'',contact:'',fams:[],mats:''});save();renderFours();renderLines();const l=$('fours').lastElementChild.querySelector('input');l.focus();l.select()});
+
+// ---------- historique ----------
+function renderHist(){const H=S.hist;$('hist').innerHTML=H.length?`<table><thead><tr><th>N°</th><th>Date</th><th>Fournisseur</th><th>Affaire</th><th>Lignes</th><th style="width:250px"></th></tr></thead><tbody>${H.map((h,i)=>`<tr data-i="${i}"><td><b>${esc(h.no)}</b>${h.kind==='prix'?' <span class="tag">prix</span>':''}</td><td>${esc(h.date)}</td><td>${esc(h.four)}</td><td>${esc(h.aff)}</td><td>${h.lines.map(l=>esc(fr(num(l.qte))+' '+plur(l.unit,num(l.qte))+' '+l.des)).join('<br>')}</td>
+ <td><button class="bt ghost" type="button" data-h="print">Bon PDF</button> <button class="bt ghost" type="button" data-h="copy">Copier l'e-mail</button> <button class="x" type="button" data-h="del" title="Supprimer">×</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Pas encore de commande envoyée.</div>'}
+$('hist').addEventListener('click',async e=>{const b=e.target.closest('[data-h]');if(!b)return;const i=+b.closest('tr').dataset.i,h=S.hist[i];
+ if(b.dataset.h==='print'){$('print').innerHTML=bonHtml({...h,livr:''});setTimeout(()=>window.print(),50)}
+ else if(b.dataset.h==='copy'){try{await navigator.clipboard.writeText(`Objet : ${h.su}\n\n${h.body}`);toast('E-mail copié')}catch{toast('Copie refusée')}}
+ else if(b.dataset.h==='del'&&confirm(`Supprimer ${h.no} de l'historique ?`)){S.hist.splice(i,1);save();renderHist()}});
+
+// ---------- réglages ----------
+function renderSet(){$('sFmt').innerHTML=fmts().map(f=>`<option value="${f.k}">${fmtTxt(f.k)}</option>`).join('');document.querySelectorAll('[data-s]').forEach(el=>el.value=S.set[el.dataset.s]??'')}
+document.querySelectorAll('[data-s]').forEach(el=>el.addEventListener('change',()=>{const k=el.dataset.s;S.set[k]=el.type==='number'?num(el.value):el.value;
+ if(k==='formats')renderSet();
+ if(['chute','fmtPref','formats'].includes(k))S.cur.lines.forEach(l=>{if(l.fam==='tole'&&l.surf){if(k!=='chute')l.fmt=pickFmt(l.maxL,l.maxl);l.qte=toleQte(l);if(l.auto)l.des=toleDes(l);l.rem=toleRem(l)}});
+ touchMails();save();renderLines()}));
+$('bSave').addEventListener('click',()=>{const d=new Date(),fn=`Sauvegarde commandes ${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Sauvegarde téléchargée')});
+$('bLoad').addEventListener('click',()=>$('fLoad').click());
+$('fLoad').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(!d.set||!d.fours)throw 0;if(!confirm('Remplacer les fournisseurs, réglages et historique actuels par cette sauvegarde ?'))return;
+ S={...structuredClone(DEF),...d,set:{...DEF.set,...d.set},cur:{...DEF.cur,...d.cur}};save();init();toast('Sauvegarde rechargée')}catch{toast('Fichier de sauvegarde illisible')}});
+
+// ---------- onglets ----------
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+b.dataset.t));
+ if(b.dataset.t==='cmd')renderLines()});
+function init(){$('aff').value=S.cur.aff||'';$('livr').value=S.cur.livr||'';renderSet();renderFours();renderHist();renderLines()}
+init();
+</script>
+</body>
+</html>
