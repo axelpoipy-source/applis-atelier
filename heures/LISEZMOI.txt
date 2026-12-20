@@ -1,0 +1,46 @@
+HEURES DE FABRICATION - VERSION AUTONOME
+========================================
+
+L'appli marche seule, sans compte et sans serveur : chaque personne garde
+ses données dans le navigateur de son appareil. Rien n'est envoyé sur
+internet, rien n'est collecté.
+
+CONTENU DU DOSSIER
+- index.html ............ l'appli
+- manifest.webmanifest .. nom, icône et couleurs pour l'installation
+- sw.js ................. fonctionnement hors ligne
+- version.json .......... numéro de la version en ligne (bandeau « Nouvelle version disponible »)
+- icons/ ................ icônes (PC, Android, iPhone)
+- fonts/ ................ polices Inter et Space Grotesk (licence OFL)
+- vendor/ ............... module Excel ExcelJS 4.4.0 (licence MIT)
+- videos/ ............... les 8 tutos vidéo et leurs miniatures
+
+METTRE L'APPLI EN LIGNE (GRATUIT) AVEC NETLIFY
+1. Crée un compte gratuit sur netlify.com.
+2. Ouvre app.netlify.com/drop et glisse ce dossier (ou le fichier .zip)
+   dans la zone de dépôt.
+3. Netlify donne une adresse en .netlify.app. Tu peux changer son nom
+   dans la configuration du site (ex. heures-fabrication.netlify.app).
+4. Donne cette adresse : chacun ouvre l'appli et l'installe
+   (bouton « Installer » dans Chrome ou Edge, « Sur l'écran d'accueil »
+   sur iPhone).
+Sans compte, Netlify supprime le site au bout d'une heure : le compte
+est nécessaire pour le garder.
+
+METTRE À JOUR L'APPLI
+1. Remplace les fichiers modifiés dans ce dossier.
+2. Sur Netlify, ouvre le site, onglet Deploys, et glisse le dossier
+   dans la zone de dépôt.
+3. Dans l'appli, chacun voit le bandeau « Nouvelle version disponible » :
+   « Mettre à jour » l'installe tout de suite, en gardant les données.
+   Sinon, la nouvelle version arrive à la prochaine ouverture avec internet.
+Pour le message « Quoi de neuf ? » : ajouter une entrée en tête de
+CHANGES dans index.html, avec un nouvel identifiant v.
+Si les polices, le module Excel ou les icônes changent : changer V
+dans sw.js.
+
+VERSION EN UN SEUL FICHIER
+« Appli heures C.html » contient toute l'appli (sans les vidéos).
+On peut l'envoyer par mail ou sur clé USB et l'ouvrir dans Chrome ou
+Edge, même sans internet. Elle ne s'installe pas comme une appli : pour
+ça, il faut la version en ligne.
