@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 20/12/2026 (4)
+- Heures de fabrication : bouton « PDF » (en-tête) et « Imprimer / PDF » (grand aperçu), A4 paysage, mêmes réglages que l'Excel.
+- Correction : un bout de texte parasite en bas des applis.
+
 ## 20/12/2026 (3)
 - « Mettre a jour les applis.bat » : met à jour les trois applis en un double-clic.
 - Le bouton « Mettre à jour » des applis vérifie la version au lieu d'ouvrir une fenêtre d'enregistrement.

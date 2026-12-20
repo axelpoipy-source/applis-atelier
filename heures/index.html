@@ -30,6 +30,19 @@ svg{width:20px;height:20px;flex:none}
 @media (min-width:900px){.wrap{padding-inline:28px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+#prt{display:none}
+body.printing #prt{display:block;position:fixed;left:-99999px;top:0;background:#fff;color:#000}
+#prt .prs h3{font:600 15px/1.3 system-ui,sans-serif;margin:0 0 6px}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ body.printing>*:not(#prt){display:none!important}
+ body.printing #prt{position:static}
+ #prt .prs{break-after:page}#prt .prs:last-child{break-after:auto}
+ #prt *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
 </head>
 <body>
 
@@ -49,7 +62,7 @@ h1{flex:1 1 auto;margin:0;font-size:clamp(28px,6vw,42px);line-height:1.05;font-w
 </style>
 <header><div class="wrap hd">
   <h1>Heures de fabrication</h1>
-  <div class="hx"><button class="xl" id="bx" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span id="bxt">Exporter Excel</span></button><button class="xl" id="bi" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M12 7v5m-2.5-2.5L12 12l2.5-2.5"/></svg><span id="bit">Installer</span></button><button class="ib" id="bh" aria-label="Aide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.7M12 17.2h.01"/></svg></button><button class="ib" id="bg" aria-label="Réglages" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+  <div class="hx"><button class="xl" id="bx" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span id="bxt">Exporter Excel</span></button><button class="xl" id="bpdf" disabled title="Imprimer ou enregistrer en PDF (mêmes réglages que l'Excel)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span>PDF</span></button><button class="xl" id="bi" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M12 7v5m-2.5-2.5L12 12l2.5-2.5"/></svg><span id="bit">Installer</span></button><button class="ib" id="bh" aria-label="Aide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.7M12 17.2h.01"/></svg></button><button class="ib" id="bg" aria-label="Réglages" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
   <div class="af">
     <select id="sa" aria-label="Affaire"><option>Chargement…</option></select>
     <button class="ib" id="be" aria-label="Modifier l'affaire" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
@@ -304,6 +317,7 @@ h1{flex:1 1 auto;margin:0;font-size:clamp(28px,6vw,42px);line-height:1.05;font-w
     <h2 id="pvt">Aperçu de l'Excel</h2>
     <span class="pvz"><button class="bt" id="pzm" aria-label="Dézoomer">−</button><span id="pzv">80 %</span><button class="bt" id="pzp" aria-label="Zoomer">+</button></span>
     <button class="bt" id="pvo" aria-expanded="false">Réglages</button>
+    <button class="bt" id="pvp">Imprimer / PDF</button>
     <button class="bt pri" id="pvg">Générer l'Excel</button>
     <button class="x" id="pvx" aria-label="Fermer l'aperçu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
@@ -677,7 +691,7 @@ let raf=0;const later=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()
 function render(){
   renderSel();renderRun();
   const a=S.aff[S.cur],tree=$('tree'),em=$('empty');
-  $('ba').disabled=!a||!S.nReady;$('bst').disabled=!S.ready;$('bn').disabled=!S.ready;$('bg').disabled=!S.ready;$('be').disabled=!a;$('bu').disabled=!undo.length;if(!xbusy)$('bx').disabled=!a;
+  $('ba').disabled=!a||!S.nReady;$('bst').disabled=!S.ready;$('bn').disabled=!S.ready;$('bg').disabled=!S.ready;$('be').disabled=!a;$('bu').disabled=!undo.length;if(!xbusy)$('bx').disabled=!a;$('bpdf').disabled=!a;
   let P=0,R=0,C=0;const out=[];
   if(a&&S.nReady){
     buildIdx();
@@ -1793,6 +1807,20 @@ function local(){
   S.ready=true;render();stat(ok?'Enregistré sur cet appareil':"Attention : rien n'est enregistré ici.");cfgOk=true;maybeNews();bkCheck();bkInfo();
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 }
+/* ---- impression / PDF (mêmes réglages que l'Excel) ---- */
+async function printPdf(btn){const a=S.aff[S.cur];if(!a)return;const lab=btn.innerHTML;btn.disabled=true;
+  try{await loadXL()}catch(e){btn.innerHTML='Module Excel injoignable';setTimeout(()=>{btn.innerHTML=lab;btn.disabled=false},3000);return}
+  let r;try{r=buildWb(window.ExcelJS,a,N(),S.cfg.xl)}catch(e){btn.innerHTML='Erreur : '+esc(e.message);setTimeout(()=>{btn.innerHTML=lab;btn.disabled=false},4000);return}
+  let p=document.getElementById('prt');if(!p){p=document.createElement('div');p.id='prt';document.body.append(p)}
+  p.innerHTML=r.wb.worksheets.map(w=>`<section class="prs">${xsheet(w,{},false,0,1)}</section>`).join('');
+  document.body.classList.add('printing');
+  await new Promise(ok=>setTimeout(ok,60));
+  const MW=1040,MH=690;p.querySelectorAll('table').forEach(t=>{const w=t.scrollWidth,ht=t.scrollHeight;let z=Math.min(1,MW/w);if(ht*z>MH&&ht*z<MH*1.3)z=MH/ht;if(z<1)t.style.zoom=z.toFixed(3)});
+  btn.innerHTML=lab;btn.disabled=false;window.print()}
+addEventListener('afterprint',()=>{document.body.classList.remove('printing');const p=document.getElementById('prt');if(p)p.innerHTML=''});
+$('bpdf').onclick=e=>printPdf(e.currentTarget);
+$('pvp').onclick=e=>printPdf(e.currentTarget);
+
 dlReady=true;local();
 }
 </script>
