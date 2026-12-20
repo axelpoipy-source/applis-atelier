@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 20/12/2026 (3)
+- « Mettre a jour les applis.bat » : met à jour les trois applis en un double-clic.
+- Le bouton « Mettre à jour » des applis vérifie la version au lieu d'ouvrir une fenêtre d'enregistrement.
+
 ## 20/12/2026 (2)
 - Ajout de Heures de fabrication (version C) : appli en ligne installable dans `heures/`, et version un seul fichier `heures/Appli heures.html` avec bouton Installer / Mettre à jour.
 

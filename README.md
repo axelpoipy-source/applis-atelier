@@ -12,7 +12,11 @@ Les applis de l'atelier, chacune dans un seul fichier HTML qui s'ouvre dans Edge
 
 https://axelpoipy-source.github.io/applis-atelier/ : chaque appli a un bouton **Installer sur le bureau** ; sur le bureau, le même bouton devient **Mettre à jour**.
 
-## Installer ou mettre à jour (Windows)
+## Mettre à jour (le plus simple)
+
+Double-clic sur **Mettre a jour les applis** sur le bureau : il télécharge la dernière version des trois applis dans le dossier *Applis atelier*, sans rien demander. Le bouton **⬇ Mettre à jour** dans chaque appli dit seulement s'il y a une nouvelle version.
+
+## Première installation (Windows)
 
 1. Sur cette page, bouton vert **Code** puis **Download ZIP**.
 2. Ouvrir le ZIP téléchargé, puis **Extraire tout**.

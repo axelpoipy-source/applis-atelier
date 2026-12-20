@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heures de fabrication</title>
+<meta name="build" content="2026-12-20-3">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
 <meta name="claude:search" content="Outil de suivi des heures de fabrication en chaudronnerie. On range chaque affaire en arbre d'assemblages, de sous-assemblages et de pièces, comme des dossiers, avec heures prévues, pointages datés, chrono démarrer-arrêter en direct avec arrondi réglable par un engrenage, installable comme appli de bureau, avec une page d'aide : tutoriel pas à pas et problèmes fréquents, avec recherche par mots-clés et dates de début et de fin. Les totaux remontent aux niveaux supérieurs avec l'écart, et un bouton exporte le tout en fichier Excel après avoir choisi les colonnes, la profondeur, les onglets, un visuel parmi cinq mises en page (tableau, dossiers, planning, tableau de bord, nomenclature) et une couleur. Bandeau bleu cobalt, arbre en colonnes sur ordinateur et fiche en bas d'écran sur téléphone.">
 <style>/* cyrillic-ext */
@@ -2081,20 +2082,29 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  * @license MIT
  * @copyright Louis-Dominique Dubeau
  */function n(e){return e>=65&&e<=90||95===e||e>=97&&e<=122||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8204&&e<=8205||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}Object.defineProperty(r,"__esModule",{value:!0}),r.NC_NAME_START_CHAR="A-Z_a-z\xc0-\xd6\xd8-\xf6\xf8-\u02ff\u0370-\u037d\u037f-\u1fff\u200c-\u200d\u2070-\u218f\u2c00-\u2fef\u3001-\ud7ff\uf900-\ufdcf\ufdf0-\ufffd\ud800\udc00-\udb7f\udfff",r.NC_NAME_CHAR="-"+r.NC_NAME_START_CHAR+".0-9\xb7\u0300-\u036f\u203f-\u2040",r.NC_NAME_START_CHAR_RE=new RegExp("^["+r.NC_NAME_START_CHAR+"]$","u"),r.NC_NAME_CHAR_RE=new RegExp("^["+r.NC_NAME_CHAR+"]$","u"),r.NC_NAME_RE=new RegExp("^["+r.NC_NAME_START_CHAR+"]["+r.NC_NAME_CHAR+"]*$","u"),r.isNCNameStartChar=n,r.isNCNameChar=function(e){return n(e)||45===e||46===e||e>=48&&e<=57||183===e||e>=768&&e<=879||e>=8255&&e<=8256}},{}]},{},[15])(15)}));
-//# sourceMappingURL=exceljs.min.js.map</script>
-<script>
+//# so<script>
 (()=>{const NOM='Heures de fabrication.html',WEB='https://axelpoipy-source.github.io/applis-atelier/heures/Appli%20heures.html',DEPOT='https://github.com/axelpoipy-source/applis-atelier';
 const b=document.getElementById('bInst');if(!b)return;const local=location.protocol==='file:';
 const lib=local?'\u2B07 Mettre \u00e0 jour':'\u2B07 Installer sur le bureau';b.textContent=lib;
-b.title=local?'T\u00e9l\u00e9charge la derni\u00e8re version. Enregistrez-la \u00e0 la place de ce fichier : '+decodeURIComponent(location.pathname.slice(1)).replace(/\//g,'\\'):'Enregistre l\u2019appli sur votre bureau pour l\u2019utiliser sans passer par internet';
-const fin=m=>{b.textContent=m;setTimeout(()=>{b.textContent=lib;b.disabled=false},4000)};
+const fin=(m,ms)=>{b.textContent=m;setTimeout(()=>{b.textContent=lib;b.disabled=false},ms||4000)};
+const bld=t=>(t.match(/<meta name="build" content="([^"]*)">/)||[])[1]||'';
+if(local){b.title='V\u00e9rifie s\u2019il y a une nouvelle version. Pour l\u2019installer : double-clic sur \u00ab Mettre a jour les applis \u00bb sur le bureau.';
+ b.addEventListener('click',async()=>{b.disabled=true;b.textContent='V\u00e9rification\u2026';
+  try{const r=await fetch(WEB+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const enLigne=bld(await r.text()),ici=bld(document.documentElement.outerHTML);
+   if(enLigne&&enLigne===ici)fin('\u2713 D\u00e9j\u00e0 \u00e0 jour');
+   else fin('Nouvelle version : double-clic sur \u00ab Mettre a jour les applis \u00bb sur le bureau',9000);
+  }catch(e){fin('Pas d\u2019internet : r\u00e9essaie plus tard')}});return}
+b.title='Enregistre l\u2019appli sur votre bureau pour l\u2019utiliser sans internet';
 b.addEventListener('click',async()=>{b.disabled=true;b.textContent='T\u00e9l\u00e9chargement\u2026';
- try{const r=await fetch(local?WEB+'?v='+Date.now():location.href.split('#')[0],{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+ try{const r=await fetch(location.href.split('#')[0],{cache:'no-store'});if(!r.ok)throw new Error(r.status);
   const blob=new Blob([await r.text()],{type:'text/html'});
   if(window.showSaveFilePicker){let f;try{f=await showSaveFilePicker({id:'applis-atelier',suggestedName:NOM,startIn:'desktop',types:[{description:'Appli (page HTML)',accept:{'text/html':['.html']}}]})}catch(e){if(e.name==='AbortError'){b.textContent=lib;b.disabled=false;return}throw e}
    const w=await f.createWritable();await w.write(blob);await w.close();fin('\u2713 Enregistr\u00e9e');}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=NOM;document.body.append(a);a.click();a.remove();fin('\u2713 T\u00e9l\u00e9charg\u00e9e');}
  }catch(e){console.warn(e);window.open(DEPOT,'_blank');fin('Voir sur GitHub');}
+});})();
+</script>
+in('Voir sur GitHub');}
 });})();
 </script>
 </body>

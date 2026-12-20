@@ -9,6 +9,7 @@ foreach ($d in 'fiche-debit','commandes','icones') {
 }
 New-Item -ItemType Directory -Force -Path (Join-Path $dest 'heures') | Out-Null
 Copy-Item -Force -Path (Join-Path $src 'heures\Appli heures.html') -Destination (Join-Path $dest 'heures')
+Copy-Item -Force -Path (Join-Path $src 'Mettre a jour les applis.bat') -Destination $bureau
 $sh = New-Object -ComObject WScript.Shell
 $applis = @(
   @{ Nom = 'Fiche de débit';    Html = 'fiche-debit\Fiche de debit.html';    Ico = 'icones\fiche-debit.ico' },
