@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 20/12/2026 (2)
+- Ajout de Heures de fabrication (version C) : appli en ligne installable dans `heures/`, et version un seul fichier `heures/Appli heures.html` avec bouton Installer / Mettre à jour.
+
 ## 20/12/2026
 - Fiche de débit, indice D : imbrication optimisée des barres, longueur de barre et trait de scie réglables, plan de coupe.
 - Commandes matière, indice A : première version.

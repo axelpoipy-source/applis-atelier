@@ -6,6 +6,11 @@ Les applis de l'atelier, chacune dans un seul fichier HTML qui s'ouvre dans Edge
 |---|---|---|
 | <img src="icones/fiche-debit.png" width="24">**Fiche de débit** : lit un STEP SolidWorks et sort la fiche de débit (Excel, PDF) | `fiche-debit/Fiche de debit.html` | D |
 | <img src="icones/commandes-matiere.png" width="24">**Commandes matière** : transforme l'Excel de la fiche de débit en commandes fournisseurs | `commandes/Commandes matiere.html` | A |
+| <img src="icones/heures-fabrication.png" width="24">**Heures de fabrication** : heures prévues et réelles, pointage, chrono, export Excel | `heures/Appli heures.html` (en ligne : `heures/`) | C |
+
+## En ligne
+
+https://axelpoipy-source.github.io/applis-atelier/ : chaque appli a un bouton **Installer sur le bureau** ; sur le bureau, le même bouton devient **Mettre à jour**.
 
 ## Installer ou mettre à jour (Windows)
 
@@ -13,7 +18,7 @@ Les applis de l'atelier, chacune dans un seul fichier HTML qui s'ouvre dans Edge
 2. Ouvrir le ZIP téléchargé, puis **Extraire tout**.
 3. Double-cliquer sur **Installer ou mettre a jour.bat**.
 
-Les applis sont copiées dans le dossier **Applis atelier** du bureau, et deux raccourcis avec icône
+Les applis sont copiées dans le dossier **Applis atelier** du bureau, et trois raccourcis avec icône
 apparaissent sur le bureau. Refaire les mêmes étapes à chaque nouvelle version : les données saisies
 (fournisseurs, historique des commandes) restent dans le navigateur et ne sont pas effacées.
 
