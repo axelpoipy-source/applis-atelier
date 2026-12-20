@@ -105,6 +105,7 @@ details ol{padding-left:1.3em;max-width:75ch}
 <header>
  <div class="wrap hd">
   <h1>Fiche de débit</h1>
+  <button class="bt g" id="bInst" type="button">Installer sur le bureau</button>
   <button class="bt g" id="bOpen" type="button">Ouvrir un STEP</button>
   <button class="bt" id="bXl" type="button" disabled>Exporter Excel</button>
   <button class="bt" id="bPr" type="button" disabled>Imprimer / PDF</button>
@@ -553,5 +554,20 @@ $('bPr').addEventListener('click',()=>{buildPrint();setTimeout(()=>window.print(
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+(()=>{const NOM='Fiche de debit.html',WEB='https://axelpoipy-source.github.io/applis-atelier/fiche-debit/Fiche%20de%20debit.html',DEPOT='https://github.com/axelpoipy-source/applis-atelier';
+const b=document.getElementById('bInst');if(!b)return;const local=location.protocol==='file:';
+const lib=local?'\u2B07 Mettre \u00e0 jour':'\u2B07 Installer sur le bureau';b.textContent=lib;
+b.title=local?'T\u00e9l\u00e9charge la derni\u00e8re version. Enregistrez-la \u00e0 la place de ce fichier : '+decodeURIComponent(location.pathname.slice(1)).replace(/\//g,'\\'):'Enregistre l\u2019appli sur votre bureau pour l\u2019utiliser sans passer par internet';
+const fin=m=>{b.textContent=m;setTimeout(()=>{b.textContent=lib;b.disabled=false},4000)};
+b.addEventListener('click',async()=>{b.disabled=true;b.textContent='T\u00e9l\u00e9chargement\u2026';
+ try{const r=await fetch(local?WEB+'?v='+Date.now():location.href.split('#')[0],{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+  const blob=new Blob([await r.text()],{type:'text/html'});
+  if(window.showSaveFilePicker){let f;try{f=await showSaveFilePicker({id:'applis-atelier',suggestedName:NOM,startIn:'desktop',types:[{description:'Appli (page HTML)',accept:{'text/html':['.html']}}]})}catch(e){if(e.name==='AbortError'){b.textContent=lib;b.disabled=false;return}throw e}
+   const w=await f.createWritable();await w.write(blob);await w.close();fin('\u2713 Enregistr\u00e9e');}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=NOM;document.body.append(a);a.click();a.remove();fin('\u2713 T\u00e9l\u00e9charg\u00e9e');}
+ }catch(e){console.warn(e);window.open(DEPOT,'_blank');fin('Voir sur GitHub');}
+});})();
+</script>
 </body>
 </html>
