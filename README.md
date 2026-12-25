@@ -4,7 +4,7 @@ Les applis de l'atelier, chacune dans un seul fichier HTML qui s'ouvre dans Edge
 
 | Appli | Fichier | Version |
 |---|---|---|
-| <img src="icones/fiche-debit.png" width="24">**Fiche de débit** : lit un STEP SolidWorks et sort la fiche de débit (Excel, PDF) | `fiche-debit/Fiche de debit.html` | D |
+| <img src="icones/fiche-debit.png" width="24">**Fiche de débit** : lit un STEP SolidWorks et sort la fiche de débit (Excel, PDF) | `fiche-debit/Fiche de debit.html` | D2 |
 | <img src="icones/commandes-matiere.png" width="24">**Commandes matière** : transforme l'Excel de la fiche de débit en commandes fournisseurs | `commandes/Commandes matiere.html` | A |
 | <img src="icones/heures-fabrication.png" width="24">**Heures de fabrication** : heures prévues et réelles, pointage, chrono, export Excel | `heures/Appli heures.html` (en ligne : `heures/`) | C |
 

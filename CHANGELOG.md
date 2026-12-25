@@ -4,6 +4,7 @@
 - Heures de fabrication : une sauvegarde trop grosse est refusée avec un message et les données restent comme avant (elle était annoncée comme restaurée, puis perdue).
 - Heures de fabrication : alerte rouge tant que les dernières modifications ne sont pas enregistrées (espace plein), avec un bouton de sauvegarde.
 - Heures de fabrication : « Annuler » n'efface plus les pointages au-delà de 400 sur un élément.
+- Fiche de débit, indice D2 : un trait de scie à virgule (2,5 mm) ne fige plus la page, la chute compte le trait de la dernière coupe, et le numéro de fin d'un repère est gardé (« 26-014-01 »).
 
 ## 20/12/2026 (4)
 - Heures de fabrication : bouton « PDF » (en-tête) et « Imprimer / PDF » (grand aperçu), A4 paysage, mêmes réglages que l'Excel.
