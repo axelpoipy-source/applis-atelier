@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 25/12/2026
+- Heures de fabrication : une sauvegarde trop grosse est refusée avec un message et les données restent comme avant (elle était annoncée comme restaurée, puis perdue).
+- Heures de fabrication : alerte rouge tant que les dernières modifications ne sont pas enregistrées (espace plein), avec un bouton de sauvegarde.
+- Heures de fabrication : « Annuler » n'efface plus les pointages au-delà de 400 sur un élément.
+
 ## 20/12/2026 (4)
 - Heures de fabrication : bouton « PDF » (en-tête) et « Imprimer / PDF » (grand aperçu), A4 paysage, mêmes réglages que l'Excel.
 - Correction : un bout de texte parasite en bas des applis.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heures de fabrication</title>
-<meta name="build" content="2026-12-20-4">
+<meta name="build" content="2026-12-25-1">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
 <meta name="claude:search" content="Outil de suivi des heures de fabrication en chaudronnerie. On range chaque affaire en arbre d'assemblages, de sous-assemblages et de pièces, comme des dossiers, avec heures prévues, pointages datés, chrono démarrer-arrêter en direct avec arrondi réglable par un engrenage, installable comme appli de bureau, avec une page d'aide : tutoriel pas à pas et problèmes fréquents, avec recherche par mots-clés et dates de début et de fin. Les totaux remontent aux niveaux supérieurs avec l'écart, et un bouton exporte le tout en fichier Excel après avoir choisi les colonnes, la profondeur, les onglets, un visuel parmi cinq mises en page (tableau, dossiers, planning, tableau de bord, nomenclature) et une couleur. Bandeau bleu cobalt, arbre en colonnes sur ordinateur et fiche en bas d'écran sur téléphone.">
 <style>/* cyrillic-ext */
@@ -314,7 +314,7 @@ h1{flex:1 1 auto;margin:0;font-size:clamp(28px,6vw,42px);line-height:1.05;font-w
 </div></header>
 <div class="bkb upb" id="upb" hidden role="status"><div class="wrap"><p id="upbt">Nouvelle version disponible.</p><div class="ac"><button class="bt pri" id="upbs">Mettre à jour</button><button class="bt" id="upbl">Plus tard</button></div></div></div>
 <div class="bkb" id="bkb" hidden role="status"><div class="wrap"><p id="bkbt"></p><div class="ac"><button class="bt pri" id="bkbs">Sauvegarder maintenant</button><button class="bt" id="bkbl">Plus tard</button></div></div></div>
-<div class="wb" id="wb" hidden role="alert"><div class="wrap"><p><b id="wbt"></b> <span id="wbs"></span></p><div class="ac"><button class="bt" data-help="navigateur zéro">Aide</button></div></div></div>
+<div class="wb" id="wb" hidden role="alert"><div class="wrap"><p><b id="wbt"></b> <span id="wbs"></span></p><div class="ac"><button class="bt" id="wbsv" hidden>Sauvegarder maintenant</button><button class="bt" data-help="navigateur zéro">Aide</button></div></div></div>
 
 <style>
 .rb{background:#0b1a5c;color:#fff}
@@ -584,6 +584,7 @@ h1{flex:1 1 auto;margin:0;font-size:clamp(28px,6vw,42px);line-height:1.05;font-w
   <div class="shh"><h2 id="bkdt">Restaurer une sauvegarde</h2><button class="x" id="bkdx" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <p id="bkdi"></p>
   <p class="hint"><b>Ajouter</b> : les affaires de la sauvegarde s'ajoutent aux tiennes. Une affaire déjà présente est remplacée par sa version de la sauvegarde.<br><b>Tout remplacer</b> : tes données actuelles sont effacées et remplacées par la sauvegarde.</p>
+  <p class="stot ov" id="bkde" role="alert" hidden></p>
   <div class="ac"><button class="bt pri" id="bkda">Ajouter à mes affaires</button><button class="bt dang" id="bkdr">Tout remplacer</button><button class="bt" id="bkdc">Annuler</button></div>
 </div></div>
 
@@ -819,7 +820,7 @@ const np=id=>'affaires/'+S.cur+'/noeuds/'+id;
 const ap=id=>'affaires/'+id;
 const rk=(a,n)=>a+'_'+n;
 const sumPt=pt=>r2(pt.reduce((s,e)=>s+num(e.h),0));
-const cleanPt=a=>(Array.isArray(a)?a:[]).slice(0,400).map((e,i)=>({id:String(e&&e.id||'e'+i),d:okd(e&&e.d)?e.d:'',h:num(e&&e.h),de:okt(e&&e.de)?e.de:'',a:okt(e&&e.a)?e.a:''}));
+const cleanPt=a=>(Array.isArray(a)?a:[]).map((e,i)=>({id:String(e&&e.id||'e'+i),d:okd(e&&e.d)?e.d:'',h:num(e&&e.h),de:okt(e&&e.de)?e.de:'',a:okt(e&&e.a)?e.a:''}));
 const qOf=n=>Math.max(1,Math.round(+(n&&n.q))||1);
 const clean=n=>{const pt=cleanPt(n.pt);return{par:n.par||null,ord:+n.ord||0,rep:String(n.rep||''),des:String(n.des||''),hp:num(n.hp),q:Math.max(1,Math.min(9999,Math.round(+n.q)||1)),hr:pt.length?sumPt(pt):num(n.hr),deb:okd(n.deb)?n.deb:'',fin:okd(n.fin)?n.fin:'',rem:String(n.rem||''),pt}};
 const withPt=n=>{const pt=Array.isArray(n.pt)?[...n.pt]:[];if(!pt.length&&num(n.hr)>0)pt.push({id:uid(),d:'',h:num(n.hr),de:'',a:''});return pt};
@@ -836,12 +837,20 @@ const ARR={5:'5 min',10:'10 min',15:'quart d\'heure',30:'demi-heure'};
 const cfgTxt=()=>S.cfg.arr?`Arrondi du chrono : ${ARR[S.cfg.arr]}, ${S.cfg.sens==='sup'?'toujours au-dessus':'au plus proche'}`:'Chrono à la minute près (secondes non comptées), sans arrondi';
 
 /* ---- enregistrement ---- */
+const etatTxt=()=>JSON.stringify({aff:S.aff,nodes:S.nodes,run:S.run,cfg:S.cfg});
+/* Renvoie true seulement si tout est écrit. Un refus laisse l'enregistrement précédent en place.
+   « hf-prev » : copie laissée par les versions précédentes, qui occupait la moitié de la place. */
+function ecrire(t){if(LS.set('hf-data',t))return true;if(LS.get('hf-prev')===null)return false;LS.del('hf-prev');return LS.set('hf-data',t)}
 function saveLocal(){
-  const ok=LS.set('hf-data',JSON.stringify({aff:S.aff,nodes:S.nodes,run:S.run,cfg:S.cfg}));
-  if(ok){stat('Enregistré sur cet appareil · '+hhmm(new Date()));lsWarn=false}
-  else{stat('Enregistrement impossible : stockage plein ou bloqué.');if(!lsWarn){lsWarn=true;toast('Enregistrement impossible : fais une sauvegarde (roue crantée)')}}
-}
+  clearTimeout(tim.L);
+  if(ecrire(etatTxt())){stat('Enregistré sur cet appareil · '+hhmm(new Date()));if(lsWarn){lsWarn=false;$('wb').hidden=true}return true}
+  stat('Dernières modifications non enregistrées');
+  if(!lsWarn){lsWarn=true;$('wbt').textContent='Tes dernières modifications ne sont pas enregistrées.';
+    $('wbs').textContent="L'espace de cet appareil est plein ou bloqué. Avant de fermer l'appli, fais une sauvegarde. Pour libérer de la place, supprime ensuite une ancienne affaire déjà sauvegardée.";
+    $('wbsv').hidden=false;$('wb').hidden=false}
+  return false}
 let lsWarn=false;
+addEventListener('beforeunload',e=>{if(lsWarn)e.preventDefault()});
 const hhmm=d=>p2(d.getHours())+':'+p2(d.getMinutes());
 function put(p,d){
   if(S.mode!=='db'){clearTimeout(tim.L);tim.L=setTimeout(saveLocal,200);return}
@@ -1618,6 +1627,10 @@ $('xgo').onclick=async()=>{
    À CHAQUE MISE À JOUR : ajouter une entrée EN TÊTE de CHANGES, avec un nouvel identifiant v.
    Le message réapparaît alors une fois pour l'utilisateur, jusqu'à « Ne plus afficher ». */
 const CHANGES=[
+ {v:'auto-4b',d:'25 décembre 2026',t:'Correction de la restauration',l:[
+  ['Restauration','une sauvegarde trop grosse pour cet appareil est refusée avec un message, et tes données restent comme avant. Avant, elle était annoncée comme restaurée, puis disparaissait.'],
+  ['Espace plein','une alerte rouge reste affichée tant que tes dernières modifications ne sont pas enregistrées, avec un bouton pour les sauvegarder.'],
+  ['Annuler','« Annuler » n\'efface plus les pointages au-delà de 400 sur un élément.']]},
  {v:'auto-4',d:'20 décembre 2026',t:'Export PDF',l:[
    ['Export PDF','bouton « PDF » en haut (et « Imprimer / PDF » dans le grand aperçu) : imprime ou enregistre en PDF, en A4 paysage, avec les mêmes réglages que l\'Excel.']]},
  {v:'auto-3',d:'15 décembre 2026',t:'Mise à jour depuis l\'appli',l:[
@@ -2005,7 +2018,7 @@ async function backup(){
   await saveFile(new Blob([JSON.stringify(data)],{type:'application/json'}),name);
   LS.set('hf-bk',String(Date.now()));bkInfo();$('bkb').hidden=true;
   toast(`Sauvegarde créée : ${Object.keys(S.aff).length} affaire(s), ${nCount(S.nodes)} éléments`)}
-$('bks').onclick=backup;$('bkbs').onclick=backup;
+$('bks').onclick=backup;$('wbsv').onclick=backup;$('bkbs').onclick=backup;
 $('bkbl').onclick=()=>{LS.set('hf-bkz',String(Date.now()));$('bkb').hidden=true};
 let bkData=null;
 $('bkr').onclick=()=>{$('bkf').value='';$('bkf').click()};
@@ -2015,19 +2028,23 @@ $('bkf').onchange=async()=>{const f=$('bkf').files[0];if(!f)return;
   if(!d||d.app!=='heures-de-fabrication'||typeof d.aff!=='object'||typeof d.nodes!=='object'){toast("Ce fichier n'est pas une sauvegarde de l'appli");return}
   bkData=d;const dt=new Date(d.date);
   $('bkdi').textContent=`Sauvegarde du ${isNaN(dt)?'?':dfr(dt)+' à '+hhmm(dt)} : ${Object.keys(d.aff).length} affaire(s) (${Object.values(d.aff).map(a=>a&&a.nom).filter(Boolean).slice(0,4).join(', ')}${Object.keys(d.aff).length>4?'…':''}), ${nCount(d.nodes)} éléments, ${ptCount(d.nodes)} pointages.`;
-  $('bkdr').textContent='Tout remplacer';$('bkdr').dataset.ok='';
+  $('bkdr').textContent='Tout remplacer';$('bkdr').dataset.ok='';$('bkde').hidden=true;
   $('rg').hidden=true;$('bkd').hidden=false;document.body.style.overflow='hidden'};
 const closeBkd=()=>{$('bkd').hidden=true;bkData=null;document.body.style.overflow=''};
 $('bkdx').onclick=closeBkd;$('bkdc').onclick=closeBkd;
+/* La sauvegarde n'est annoncée comme restaurée qu'une fois écrite. Sinon, tout revient à l'état d'avant. */
 function restore(mode){const d=bkData;if(!d)return;
-  const prev=LS.get('hf-data');LS.set('hf-prev',prev||'{}');
   if(sid)closeSheet(true);
+  const avant=etatTxt(),remettre=()=>{const p=JSON.parse(avant);S.aff=p.aff;S.nodes=p.nodes;S.run=p.run;S.cfg=cfgOf(p.cfg)};
   if(mode==='replace'){S.aff={};S.nodes={};S.run={}}
   for(const [k,a] of Object.entries(d.aff||{}))if(a&&typeof a==='object'){S.aff[k]=a;S.nodes[k]={...((d.nodes||{})[k]||{})}}
   for(const [k,c] of Object.entries(d.run||{}))if(c&&S.aff[c.aid])S.run[k]=c;
   if(mode==='replace'&&d.cfg)S.cfg=cfgOf(d.cfg);
-  saveLocal();closeBkd();pick();render();
-  toast(mode==='replace'?'Sauvegarde restaurée : données remplacées':'Sauvegarde ajoutée à tes affaires',()=>{const p=LS.get('hf-prev');if(!p)return;LS.set('hf-data',p);loadLocal();toast('Restauration annulée')})}
+  if(!ecrire(etatTxt())){remettre();pick();render();
+    $('bkde').textContent="Restauration impossible : la sauvegarde est trop grosse pour la place disponible dans ce navigateur. Rien n'a changé dans tes données, et le fichier de sauvegarde reste bon."+(mode==='replace'?'':' « Tout remplacer » demande moins de place, mais efface tes affaires actuelles : sauvegarde-les d\'abord.');
+    $('bkde').hidden=false;$('bkdr').textContent='Tout remplacer';$('bkdr').dataset.ok='';return}
+  undo=[];saveLocal();closeBkd();pick();render();
+  toast(mode==='replace'?'Sauvegarde restaurée : données remplacées':'Sauvegarde ajoutée à tes affaires',()=>{remettre();const ok=saveLocal();pick();render();if(ok)toast('Restauration annulée')})}
 $('bkda').onclick=()=>restore('merge');
 $('bkdr').onclick=()=>{const b=$('bkdr');if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Confirmer : tout remplacer';return}restore('replace')};
 function bkCheck(){const n=nCount(S.nodes);if(!n)return;const now=Date.now(),last=+LS.get('hf-bk')||0,t0=+LS.get('hf-t0')||now,z=+LS.get('hf-bkz')||0,D=864e5;
